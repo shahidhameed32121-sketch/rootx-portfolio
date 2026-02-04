@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RootX Technologies | Expert Digital Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; background-color: #020617; color: white; overflow-x: hidden; }
+        
+        /* 1. DIGITAL ROOTS BACKGROUND */
+        .roots-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%); overflow: hidden; }
+        .root-svg { position: absolute; top: -10%; left: 50%; transform: translateX(-50%); width: 120%; height: 120%; opacity: 0.15; filter: drop-shadow(0 0 15px #0ea5e9); stroke-dasharray: 1000; animation: drawRoots 10s ease-out forwards; }
+        @keyframes drawRoots { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+
+        /* 2. PREMIUM UI ELEMENTS */
+        .premium-glass { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(14, 165, 233, 0.1); transition: 0.4s ease; }
+        .premium-glass:hover { border-color: #0ea5e9; transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.4); }
+        .hero-text { text-shadow: 0 0 30px rgba(14, 165, 233, 0.5); font-weight: 900; }
+        .glow-btn { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); transition: 0.3s; }
+        .glow-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(14, 165, 233, 0.7); }
+
+        /* Animated Rotating Border for Circular Logo */
+        .logo-circle-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+        .rotating-border {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px dashed rgba(14, 165, 233, 0.6);
+            animation: rotate 15s linear infinite;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .circle-bg {
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 4s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .logo-main {
+            width: 140px;
+            height: auto;
+            max-width: 100%;
+            z-index: 10;
+            filter: contrast(1.2) saturate(1.1) drop-shadow(0 4px 15px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s ease;
+        }
+        .logo-main:hover {
+            transform: scale(1.05);
+            filter: contrast(1.3) saturate(1.2) drop-shadow(0 6px 20px rgba(0, 0, 0, 0.4));
+        }
+        /* Welcome Text Styling */
+        .welcome-tag {
+            background: linear-gradient(90deg, #0ea5e9, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* Advanced Portfolio Enhancements */
+        .portfolio-card {
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+        .portfolio-card:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateZ(20px);
+            box-shadow: 0 30px 60px -12px rgba(14, 165, 233, 0.4);
+        }
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(168, 85, 247, 0.1));
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            border-radius: inherit;
+            z-index: -1;
+        }
+        .portfolio-card:hover::before {
+            opacity: 1;
+        }
+        .project-stats {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .tech-badge {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            transition: all 0.3s ease;
+        }
+        .tech-badge:hover {
+            background: rgba(14, 165, 233, 0.2);
+            transform: translateY(-2px);
+        }
+        .demo-btn {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+            transition: all 0.3s ease;
+        }
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
+        }
+        .github-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .github-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="roots-container">
+        <svg class="root-svg" viewBox="0 0 1000 1000" fill="none"><path d="M500 0C500 150 450 200 400 300C350 400 300 450 200 500M500 0C500 150 550 200 600 300C650 400 700 450 800 500M500 0V400M500 400C400 500 350 600 350 800M500 400C600 500 650 600 650 800M500 400V900" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+
+    <nav class="flex justify-between items-center px-10 py-5 sticky top-0 z-50 bg-[#020617]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="flex items-center gap-4">
+            <h1 class="text-xl font-bold tracking-tight text-white uppercase">RootX <span class="text-sky-400 font-light">Technologies</span></h1>
+        </div>
+        <div class="hidden md:flex gap-10 font-medium text-slate-400">
+            <a href="#" class="hover:text-sky-400 transition">Home</a>
+            <a href="#about" class="hover:text-sky-400 transition">About</a>
+            <a href="#services" class="hover:text-sky-400 transition">Services</a>
+            <a href="#products" class="hover:text-sky-400 transition">Portfolio</a>
+            <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
+        </div>
+        <a href="#contact" class="glow-btn px-6 py-2 rounded-lg text-white font-bold text-sm">Get Started</a>
+    </nav>
+
+    <main class="min-h-screen flex flex-col items-center justify-center text-center px-6 relative z-10 pt-20">
+        <div class="flex flex-col md:flex-row items-center gap-12 mb-16" data-aos="zoom-in">
+            <div class="logo-circle-container">
+                <div class="rotating-border"></div>
+                <div class="circle-bg">
+                    <img src="/assets/logo-0bfb41f3.png" alt="RootX" class="logo-main">
+                </div>
+            </div>
+            <div class="text-center md:text-left">
+                <span class="text-sky-400 font-bold uppercase tracking-[0.3em] text-sm">Welcome to RootX Technologies</span>
+                <h2 class="text-4xl md:text-6xl font-black mt-4 leading-tight uppercase">Roots of Innovation,<br><span class="text-white/80">Fruits of Excellence.</span></h2>
+                <p class="max-w-xl text-slate-400 mt-6 text-lg leading-relaxed">Empowering businesses with next-generation digital solutions, from complex software architecture to seamless mobile experiences.</p>
+            </div>
+        </div>
+        <div class="flex gap-6">
+            <a href="#products" class="bg-white text-black px-10 py-4 rounded-full font-bold hover:bg-sky-50 transition shadow-xl">Our Portfolio</a>
+            <a href="#about" class="premium-glass px-10 py-4 rounded-full font-bold">Learn More</a>
+        </div>
+    </main>
+
+    <section id="about" class="py-32 px-10 max-w-7xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-black mb-8 uppercase tracking-wider">About <span class="text-sky-400">RootX Technologies</span></h2>
+                <p class="text-slate-400 text-lg leading-relaxed mb-6">RootX Technologies is a premier software development firm dedicated to bridging the gap between complex ideas and functional digital reality. Based in Lahore, we specialize in high-performance ecosystem development.</p>
+                <p class="text-slate-500 text-md leading-relaxed mb-10">We don't just build apps; we engineer growth. Our approach combines agile methodology with cutting-edge tech stacks like MERN, Flutter, and AI-driven automation to ensure your business stays ahead in the digital landscape.</p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="border-l-2 border-sky-500 pl-6">
+                        <h4 class="font-bold text-white uppercase">Innovation First</h4>
+                        <p class="text-xs text-slate-500 mt-1">Utilizing the latest AI & Cloud tech.</p>
+                    </div>
+                    <div class="border-l-2 border-sky-500 pl-6">
+                        <h4 class="font-bold text-white uppercase">Global Delivery</h4>
+                        <p class="text-xs text-slate-500 mt-1">Serving clients across 10+ countries.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="premium-glass p-12 rounded-[3rem] border-sky-500/10" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-6 text-sky-400 uppercase">Core Values</h3>
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-4">
+                        <span class="text-sky-500 mt-1">✦</span>
+                        <div>
+                            <p class="font-bold">Reliability</p>
+                            <p class="text-sm text-slate-500">Bulletproof code and 99.9% uptime solutions.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="text-sky-500 mt-1">✦</span>
+                        <div>
+                            <p class="font-bold">Scalability</p>
+                            <p class="text-sm text-slate-500">Systems that grow as your user base expands.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="text-sky-500 mt-1">✦</span>
+                        <div>
+                            <p class="font-bold">Security</p>
+                            <p class="text-sm text-slate-500">Advanced encryption and data protection protocols.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 px-10 bg-slate-950/40 relative z-10 text-center">
+        <h2 class="text-4xl font-black uppercase mb-16">Our <span class="text-sky-400">Services</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+            <div class="premium-glass p-10 rounded-[2.5rem] text-left">
+                <div class="text-sky-400 text-3xl mb-6">📱</div>
+                <h3 class="text-2xl font-bold mb-4 uppercase">Mobile Apps</h3>
+                <p class="text-slate-400 text-sm">Native and cross-platform apps using Flutter and React Native.</p>
+            </div>
+            <div class="premium-glass p-10 rounded-[2.5rem] text-left border-sky-500/20">
+                <div class="text-sky-400 text-3xl mb-6">🌐</div>
+                <h3 class="text-2xl font-bold mb-4 uppercase text-sky-400">Web Solutions</h3>
+                <p class="text-slate-400 text-sm">Modern, responsive web applications and portals using cutting-edge technologies.</p>
+            </div>
+            <div class="premium-glass p-10 rounded-[2.5rem] text-left">
+                <div class="text-sky-400 text-3xl mb-6">🤖</div>
+                <h3 class="text-2xl font-bold mb-4 uppercase">AI Integration</h3>
+                <p class="text-slate-400 text-sm">Intelligent automation and AI-powered solutions to enhance business processes.</p>
+            </div>
+            <div class="premium-glass p-8 rounded-[2rem] text-left hover:border-green-500/50 transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-14 h-14 bg-green-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-[0_0_15px_rgba(22,163,74,0.4)]">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 uppercase tracking-tight">Custom Software</h3>
+                <p class="text-slate-400 text-sm mb-6 leading-relaxed">Tailor-made software solutions designed to meet your specific business requirements with precision.</p>
+                <div class="flex flex-wrap gap-2 text-[10px] font-bold text-slate-300 uppercase">
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Python</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Java</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Node.js</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">PostgreSQL</span>
+                </div>
+            </div>
+            <div class="premium-glass p-8 rounded-[2rem] text-left hover:border-pink-500/50 transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-14 h-14 bg-pink-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-[0_0_15px_rgba(219,39,119,0.4)]">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 uppercase tracking-tight">UI/UX Design</h3>
+                <p class="text-slate-400 text-sm mb-6 leading-relaxed">Beautiful, intuitive user interfaces that provide exceptional user experiences and modern aesthetics.</p>
+                <div class="flex flex-wrap gap-2 text-[10px] font-bold text-slate-300 uppercase">
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Figma</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Adobe XD</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Sketch</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Prototyping</span>
+                </div>
+            </div>
+            <div class="premium-glass p-8 rounded-[2rem] text-left hover:border-orange-500/50 transition-all duration-500" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-14 h-14 bg-orange-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-[0_0_15px_rgba(234,88,12,0.4)]">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 uppercase tracking-tight">Security Solutions</h3>
+                <p class="text-slate-400 text-sm mb-6 leading-relaxed">Robust security implementations to protect your applications and data from evolving cyber threats.</p>
+                <div class="flex flex-wrap gap-2 text-[10px] font-bold text-slate-300 uppercase">
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Authentication</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Encryption</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">API Security</span>
+                    <span class="bg-slate-800/50 px-3 py-1 rounded-full border border-white/5">Compliance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-32 px-10 relative z-10 overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/50 via-transparent to-sky-900/20 pointer-events-none"></div>
+        <div class="absolute top-20 left-10 w-72 h-72 bg-sky-500/5 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl animate-pulse"></div>
+        
+        <div class="relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-sky-400 font-bold uppercase tracking-[0.3em] text-sm mb-4 block">Our Work</span>
+                <h2 class="text-5xl md:text-6xl font-black uppercase tracking-wider mb-6">
+                    Featured <span class="text-transparent bg-gradient-to-r from-sky-400 to-purple-400 bg-clip-text">Portfolio</span>
+                </h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">
+                    Discover our latest projects that showcase innovation, creativity, and technical excellence in digital solutions.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto mb-16">
+                <!-- Eco Ride App -->
+                <div class="portfolio-card premium-glass p-6 rounded-[2.5rem] group relative overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-60 bg-slate-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-green-500 text-[10px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-wider shadow-lg">
+                            Mobile App
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="project-stats rounded-xl p-3 mb-3">
+                                <div class="flex justify-between text-xs text-white mb-2">
+                                    <span>👥 50K+ Users</span>
+                                    <span>⭐ 4.8 Rating</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-green-400">
+                                    <span>📱 iOS & Android</span>
+                                    <span>🌱 Eco-Friendly</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2 uppercase tracking-tight">Eco Ride App</h4>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">Sustainable ride-hailing platform with carbon footprint tracking and eco-friendly vehicle options.</p>
+                    <div class="flex gap-2 mb-4 flex-wrap">
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-green-400">#Flutter</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-green-400">#Firebase</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-green-400">#Maps</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="demo-btn flex-1 text-center py-2 px-4 rounded-full text-white text-xs font-bold">Live Demo</a>
+                        <a href="#" class="github-btn py-2 px-4 rounded-full text-white text-xs font-bold">GitHub</a>
+                    </div>
+                </div>
+                
+                <!-- Fitness Tracker Pro -->
+                <div class="portfolio-card premium-glass p-6 rounded-[2.5rem] group border-sky-400/30 relative overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-60 bg-slate-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-sky-500 text-[10px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-wider shadow-lg">
+                            Featured
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="project-stats rounded-xl p-3 mb-3">
+                                <div class="flex justify-between text-xs text-white mb-2">
+                                    <span>👥 100K+ Users</span>
+                                    <span>⭐ 4.9 Rating</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-sky-400">
+                                    <span>🏃 Fitness Tracking</span>
+                                    <span>🤖 AI Powered</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2 uppercase text-sky-400 tracking-tight">Fitness Tracker Pro</h4>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">Advanced nutrition monitoring, workout tracking, and social fitness challenges with AI-powered insights.</p>
+                    <div class="flex gap-2 mb-4 flex-wrap">
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-sky-400">#React Native</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-sky-400">#AI/ML</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-sky-400">#Health</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="demo-btn flex-1 text-center py-2 px-4 rounded-full text-white text-xs font-bold">Live Demo</a>
+                        <a href="#" class="github-btn py-2 px-4 rounded-full text-white text-xs font-bold">GitHub</a>
+                    </div>
+                </div>
+                
+                <!-- Pro-Employee Suite -->
+                <div class="portfolio-card premium-glass p-6 rounded-[2.5rem] group border border-white/5 hover:border-emerald-400/50 transition-all duration-500 relative overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-60 bg-slate-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80" alt="Enterprise Suite">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-emerald-500 text-[10px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-wider shadow-lg">Enterprise</div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="project-stats rounded-xl p-3 mb-3">
+                                <div class="flex justify-between text-xs text-white mb-2">
+                                    <span>🏢 500+ Companies</span>
+                                    <span>⭐ 4.7 Rating</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-emerald-400">
+                                    <span>👨‍💼 HR Management</span>
+                                    <span>📊 Analytics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2 uppercase tracking-tight text-white">Pro-Employee Suite</h4>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">Intelligent HR automation, attendance tracking, and performance analytics for modern workplaces.</p>
+                    <div class="flex gap-2 mb-4 flex-wrap">
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-emerald-400">#NextJS</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-emerald-400">#PostgreSQL</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-emerald-400">#Auth0</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="demo-btn flex-1 text-center py-2 px-4 rounded-full text-white text-xs font-bold">Live Demo</a>
+                        <a href="#" class="github-btn py-2 px-4 rounded-full text-white text-xs font-bold">Case Study</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Portfolio Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+                <div class="portfolio-card premium-glass p-8 rounded-[2.5rem] group border border-white/5 hover:border-cyan-400/50 transition-all duration-500 relative overflow-hidden" data-aos="fade-right" data-aos-delay="400">
+                    <div class="h-64 bg-slate-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80" alt="AI Dashboard">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-cyan-500 text-[10px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-wider shadow-lg">MERN Stack</div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="project-stats rounded-xl p-3 mb-3">
+                                <div class="flex justify-between text-xs text-white mb-2">
+                                    <span>📊 Real-time Data</span>
+                                    <span>⚡ 99.9% Uptime</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-cyan-400">
+                                    <span>🤖 AI Analytics</span>
+                                    <span>📈 Forecasting</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 uppercase text-white tracking-tight">Vision AI Dashboard</h4>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Real-time data analytics portal with AI-powered forecasting modules and interactive visualizations for business intelligence.</p>
+                    <div class="flex gap-2 mb-6 flex-wrap">
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-cyan-400">#React</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-cyan-400">#Node.js</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-cyan-400">#MongoDB</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-cyan-400">#AI/ML</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="demo-btn flex-1 text-center py-3 px-6 rounded-full text-white text-sm font-bold">Live Demo</a>
+                        <a href="#" class="github-btn py-3 px-6 rounded-full text-white text-sm font-bold">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card premium-glass p-8 rounded-[2.5rem] group border border-white/5 hover:border-orange-400/50 transition-all duration-500 relative overflow-hidden" data-aos="fade-left" data-aos-delay="500">
+                    <div class="h-64 bg-slate-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80" alt="Food Delivery">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-orange-500 text-[10px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-wider shadow-lg">Flutter App</div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="project-stats rounded-xl p-3 mb-3">
+                                <div class="flex justify-between text-xs text-white mb-2">
+                                    <span>🍕 Multi-Vendor</span>
+                                    <span>🚚 Live Tracking</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-orange-400">
+                                    <span>📍 GPS Integration</span>
+                                    <span>💳 Payment Gateway</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 uppercase text-orange-400 tracking-tight">QuickBite Delivery</h4>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Multi-vendor food ordering application with live GPS tracking system and smart delivery optimization algorithms.</p>
+                    <div class="flex gap-2 mb-6 flex-wrap">
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-orange-400">#Flutter</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-orange-400">#Firebase</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-orange-400">#Google Maps</span>
+                        <span class="tech-badge text-[10px] font-bold px-3 py-1 rounded-full text-orange-400">#Stripe</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="demo-btn flex-1 text-center py-3 px-6 rounded-full text-white text-sm font-bold">Live Demo</a>
+                        <a href="#" class="github-btn py-3 px-6 rounded-full text-white text-sm font-bold">Case Study</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Testimonials Section -->
+            <div class="mt-20 text-center" data-aos="fade-up" data-aos-delay="600">
+                <h3 class="text-3xl font-bold mb-12 text-white">What Our <span class="text-sky-400">Clients Say</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="premium-glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center text-white font-bold">JD</div>
+                            <div class="ml-4">
+                                <h5 class="font-bold text-white">John Doe</h5>
+                                <p class="text-xs text-slate-400">CEO, EcoRide Inc.</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm italic">"RootX delivered an exceptional app that exceeded our expectations. The eco-friendly features are exactly what we needed."</p>
+                        <div class="flex mt-4 text-yellow-400">★★★★★</div>
+                    </div>
+                    <div class="premium-glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="800">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-sky-400 to-sky-600 rounded-full flex items-center justify-center text-white font-bold">SM</div>
+                            <div class="ml-4">
+                                <h5 class="font-bold text-white">Sarah Miller</h5>
+                                <p class="text-xs text-slate-400">Founder, FitLife Pro</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm italic">"The AI-powered insights in our fitness app have revolutionized how our users track their health. Outstanding work!"</p>
+                        <div class="flex mt-4 text-yellow-400">★★★★★</div>
+                    </div>
+                    <div class="premium-glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="900">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold">MJ</div>
+                            <div class="ml-4">
+                                <h5 class="font-bold text-white">Michael Johnson</h5>
+                                <p class="text-xs text-slate-400">CTO, Enterprise Solutions</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm italic">"The HR management system has streamlined our operations significantly. Professional team with excellent technical skills."</p>
+                        <div class="flex mt-4 text-yellow-400">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-10 relative z-10 bg-slate-950/60">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-4xl font-black mb-10 uppercase">Contact <span class="text-sky-400">Us</span></h2>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-6 p-5 premium-glass rounded-2xl">
+                        <div class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center text-sky-400 text-xl">📍</div>
+                        <div><p class="text-[10px] text-slate-500 uppercase tracking-widest">Address</p><p class="font-bold">Abul Hassan Isfahani Rd, Lahore</p></div>
+                    </div>
+                    <div class="flex items-center gap-6 p-5 premium-glass rounded-2xl">
+                        <div class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center text-sky-400 text-xl">📞</div>
+                        <div><p class="text-[10px] text-slate-500 uppercase tracking-widest">Phone</p><p class="font-bold">+92 3355 123 111</p></div>
+                    </div>
+                    <div class="flex items-center gap-6 p-5 premium-glass rounded-2xl">
+                        <div class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center text-sky-400 text-xl">✉️</div>
+                        <div><p class="text-[10px] text-slate-500 uppercase tracking-widest">Email</p><p class="font-bold">info@rootxtechnologies.com</p></div>
+                    </div>
+                </div>
+            </div>
+            <form class="space-y-6">
+                <input type="text" placeholder="Full Name" class="w-full bg-slate-900 border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-sky-500 transition">
+                <input type="email" placeholder="Email Address" class="w-full bg-slate-900 border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-sky-500 transition">
+                <textarea rows="4" placeholder="Message..." class="w-full bg-slate-900 border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-sky-500 transition"></textarea>
+                <button type="submit" class="glow-btn w-full py-5 rounded-2xl font-black uppercase tracking-widest text-sm">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-[#020617] border-t border-white/5 pt-20 pb-10 px-10 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div data-aos="fade-up">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-r from-sky-400/20 to-blue-500/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                        <div class="relative bg-gradient-to-br from-white/95 to-slate-100/90 p-6 rounded-3xl shadow-2xl border border-white/20 backdrop-blur-lg hover:shadow-sky-500/25 hover:shadow-2xl transition-all duration-500">
+                            <img src="/assets/logo-0bfb41f3.png" alt="RootX Technologies" class="h-20 w-32 object-contain filter contrast(1.2) saturate(1.1) drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+                        </div>
+                    </div>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed mb-8">We Root Ideas Into Technology. Transforming innovative concepts into powerful digital solutions for the future.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-sky-500 transition-all text-slate-400 hover:text-white border border-white/5">f</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-sky-500 transition-all text-slate-400 hover:text-white border border-white/5">𝕏</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-sky-500 transition-all text-slate-400 hover:text-white border border-white/5">in</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-sky-500 transition-all text-slate-400 hover:text-white border border-white/5">ig</a>
+                    <a href="https://wa.me/+923355123111?text=Hello!%20I'm%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center hover:bg-green-500 transition-all text-green-400 hover:text-white border border-green-500/20">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="100">
+                <h4 class="text-white font-bold mb-8 uppercase tracking-widest text-sm">Quick Links</h4>
+                <ul class="space-y-4 text-slate-400 text-sm">
+                    <li><a href="#" class="hover:text-sky-400 transition">Home</a></li>
+                    <li><a href="#about" class="hover:text-sky-400 transition">About Us</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition">Services</a></li>
+                    <li><a href="#products" class="hover:text-sky-400 transition">Portfolio</a></li>
+                    <li><a href="#contact" class="hover:text-sky-400 transition">Contact</a></li>
+                </ul>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h4 class="text-white font-bold mb-8 uppercase tracking-widest text-sm">Our Services</h4>
+                <ul class="space-y-4 text-slate-400 text-sm">
+                    <li><a href="#services" class="hover:text-sky-400 transition">Mobile App Development</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition">Web Development</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition">AI Integration</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition">Custom Software</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition">UI/UX Design</a></li>
+                </ul>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="300">
+                <h4 class="text-white font-bold mb-8 uppercase tracking-widest text-sm">Contact Info</h4>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <span class="text-sky-500 mt-1">📍</span>
+                        <p class="text-slate-400 text-sm">Abul Hassan Isfahani Rd, D Faisal, Town, Lahore</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sky-500">📞</span>
+                        <p class="text-slate-400 text-sm">+92 3355 123 111</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sky-500">✉️</span>
+                        <p class="text-slate-400 text-sm">info@rootxtechnologies.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/5 pt-8 text-center">
+            <p class="text-slate-500 text-[10px] uppercase tracking-[0.5em]">&copy; 2026 ROOTX TECHNOLOGIES • ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000, // Animation ki speed (1 second)
+            once: false,    // Kya animation har baar scroll karne par ho?
+            mirror: true    // Upar scroll karte waqt bhi animate ho
+        });
+    </script>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/+923355123111?text=Hello!%20I'm%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer" class="group flex items-center bg-green-500 hover:bg-green-600 text-white rounded-full shadow-2xl hover:shadow-green-500/50 transition-all duration-300 overflow-hidden">
+            <!-- Mobile: Only Icon -->
+            <div class="flex items-center justify-center w-14 h-14 md:hidden">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                </svg>
+            </div>
+            <!-- Desktop: Icon + Text -->
+            <div class="hidden md:flex items-center px-6 py-4">
+                <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                </svg>
+                <span class="font-semibold text-sm">Chat on WhatsApp</span>
+            </div>
+        </a>
+        <!-- Pulse Animation -->
+        <div class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20"></div>
+    </div>
+
+</body>
+</html>
